@@ -1,0 +1,33 @@
+[package]
+name = "agentlite"
+version = "0.1.0"
+edition = "2021"
+description = "Voice-first personal AI agent"
+license = "Apache-2.0"
+
+[lib]
+name = "agentlite_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "agentlite"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-autostart = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json", "stream"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+dirs = "6"
+toml = "0.8"
+urlencoding = "2"
